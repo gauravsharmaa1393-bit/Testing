@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gaurav Enterprises provides professional telecom BTS, microwave, and infrastructure installation and dismantling services.">
+  <meta name="theme-color" content="#071a2b">
+  <title>Gaurav Enterprises | Telecom Infrastructure Solutions</title>
+  <style>
+    :root {
+      --navy: #071a2b;
+      --navy-2: #0d2941;
+      --blue: #1677d2;
+      --cyan: #21c5d8;
+      --ink: #14263a;
+      --muted: #627386;
+      --light: #f3f7fb;
+      --white: #fff;
+      --line: #e4ebf2;
+      --shadow: 0 18px 50px rgba(7, 26, 43, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: auto; }
+    .topbar { background: #04111e; color: #c9d7e5; font-size: 13px; padding: 8px 0; }
+    .topbar .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); box-shadow: 0 3px 18px rgba(7,26,43,.07); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--navy); font-size: 20px; letter-spacing: -.4px; }
+    .brand-mark { width: 43px; height: 43px; border-radius: 13px; display: grid; place-items: center; color: white; background: linear-gradient(135deg,var(--blue),var(--cyan)); font-size: 21px; box-shadow: 0 7px 18px rgba(22,119,210,.25); }
+    .brand small { display: block; font-size: 10px; letter-spacing: 1.7px; color: var(--muted); font-weight: 700; margin-top: -3px; }
+    .navlinks { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 700; color: #43566a; }
+    .navlinks a:hover { color: var(--blue); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; padding: 12px 19px; font-weight: 700; font-size: 14px; transition: .2s; }
+    .nav-cta, .btn-primary { background: var(--blue); color: white; box-shadow: 0 8px 20px rgba(22,119,210,.2); }
+    .nav-cta:hover, .btn-primary:hover { background: #0d62b4; transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 0; background: var(--light); border-radius: 8px; padding: 10px 12px; font-size: 21px; }
+    .hero { color: white; position: relative; overflow: hidden; background: radial-gradient(circle at 82% 22%,rgba(33,197,216,.23),transparent 27%), linear-gradient(115deg,#061827 0%,#0b2a45 60%,#0c3b5b 100%); }
+    .hero:after { content:""; position:absolute; width:560px; height:560px; border:1px solid rgba(255,255,255,.10); border-radius:50%; right:-140px; top:-210px; box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02); }
+    .hero-grid { min-height: 590px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 45px; padding-top: 55px; padding-bottom: 65px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: #82e9f1; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; }
+    .eyebrow:before { content:""; width:28px; height:2px; background:var(--cyan); }
+    h1 { font-size: clamp(38px,5.2vw,63px); line-height: 1.08; letter-spacing: -2px; margin: 20px 0; max-width: 680px; }
+    h1 span { color: #53d7e4; }
+    .hero p { color: #c1d1df; font-size: 17px; max-width: 590px; margin: 0 0 30px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.38); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .hero-visual { min-height: 390px; position: relative; display: grid; place-items: center; }
+    .signal-card { width: min(100%,440px); min-height: 330px; border: 1px solid rgba(255,255,255,.2); border-radius: 24px; background: linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04)); backdrop-filter: blur(8px); padding: 28px; box-shadow: 0 25px 70px rgba(0,0,0,.2); position: relative; }
+    .signal-card h3 { margin: 0; font-size: 20px; }
+    .signal-card p { font-size: 13px; margin: 5px 0 25px; }
+    .tower { height: 190px; display: flex; justify-content: center; align-items: end; position: relative; }
+    .tower-line { position: absolute; bottom: 0; width: 5px; height: 160px; background: linear-gradient(#a5f7ff,#2a9bd2); transform: skew(-11deg); border-radius: 4px; }
+    .tower-line:before,.tower-line:after { content:""; position:absolute; left:-27px; width:58px; height:4px; background:#8cecf4; transform: rotate(25deg); }
+    .tower-line:before { top:42px; } .tower-line:after { top:93px; transform:rotate(-25deg); }
+    .tower-base { position:absolute; bottom:0; width:100px; height:4px; background:#8cecf4; }
+    .wave { position:absolute; border:2px solid rgba(92,225,238,.8); border-bottom:0; border-radius:100px 100px 0 0; width:90px; height:48px; top:25px; }
+    .wave.w2 { width:135px; height:72px; top:0; opacity:.55; }
+    .wave.w3 { width:180px; height:95px; top:-23px; opacity:.3; }
+    .float-tag { position:absolute; background:white; color:var(--navy); border-radius:10px; padding:11px 14px; font-size:12px; font-weight:800; box-shadow:var(--shadow); }
+    .tag-one { left:-18px; bottom:45px; } .tag-two { right:-15px; top:35px; }
+    .trust-strip { background: white; border-bottom: 1px solid var(--line); }
+    .trust-grid { display:grid; grid-template-columns:repeat(4,1fr); padding:25px 0; gap:20px; }
+    .trust-item { display:flex; align-items:center; gap:12px; justify-content:center; color:#4b6074; font-size:13px; font-weight:700; }
+    .trust-item strong { display:block; color:var(--navy); font-size:17px; }
+    .trust-icon { width:39px; height:39px; display:grid; place-items:center; border-radius:11px; color:var(--blue); background:#eaf4ff; font-size:19px; }
+    section { padding: 88px 0; }
+    .section-head { max-width:690px; margin:0 auto 45px; text-align:center; }
+    .section-kicker { color:var(--blue); font-size:12px; letter-spacing:2px; font-weight:800; text-transform:uppercase; }
+    h2 { color:var(--navy); font-size:clamp(29px,3.5vw,42px); line-height:1.15; letter-spacing:-1px; margin:12px 0; }
+    .section-head p { color:var(--muted); margin:0; }
+    .services { background:var(--light); }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .service-card { background:white; border:1px solid var(--line); border-radius:15px; padding:28px; transition:.25s; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:var(--shadow); border-color:#c6e1f7; }
+    .service-icon { width:54px; height:54px; border-radius:14px; display:grid; place-items:center; color:var(--blue); background:#eaf4ff; font-size:25px; margin-bottom:20px; }
+    .service-card h3 { color:var(--navy); font-size:19px; margin:0 0 9px; }
+    .service-card p { color:var(--muted); font-size:14px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:.95fr 1.05fr; gap:65px; align-items:center; }
+    .about-art { min-height:390px; border-radius:20px; background:linear-gradient(145deg,#0b2a45,#1677d2); position:relative; overflow:hidden; display:grid; place-items:center; }
+    .about-art:before,.about-art:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.2); border-radius:50%; width:310px; height:310px; }
+    .about-art:after { width:430px; height:430px; }
+    .about-symbol { color:white; font-size:105px; position:relative; z-index:1; text-shadow:0 10px 35px rgba(0,0,0,.25); }
+    .about-stamp { position:absolute; z-index:2; bottom:24px; left:24px; background:white; padding:16px 20px; border-radius:12px; box-shadow:var(--shadow); }
+    .about-stamp strong { display:block; color:var(--navy); font-size:18px; } .about-stamp span { color:var(--muted); font-size:12px; }
+    .about-copy p { color:var(--muted); }
+    .check-list { list-style:none; padding:0; margin:23px 0 28px; display:grid; gap:12px; }
+    .check-list li { display:flex; gap:11px; align-items:flex-start; font-size:14px; font-weight:700; color:#354b60; }
+    .check-list li:before { content:"✓"; flex:none; color:#0e9d9a; background:#e4f8f5; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; font-size:12px; }
+    .clients { background:#f6f9fc; }
+    .client-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .client-box { min-height:90px; display:grid; place-items:center; padding:15px; border:1px solid var(--line); border-radius:12px; background:white; color:#334a60; font-weight:800; letter-spacing:.5px; text-align:center; }
+    .client-box span { color:var(--blue); }
+    .cta { padding:65px 0; background:linear-gradient(110deg,#0a2943,#0e5b8a); color:white; }
+    .cta-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    .cta h2 { color:white; margin:0 0 8px; } .cta p { color:#c7d9e7; margin:0; }
+    .contact-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:55px; }
+    .contact-info p { color:var(--muted); }
+    .contact-detail { display:flex; gap:13px; margin:22px 0; align-items:center; }
+    .contact-detail .service-icon { margin:0; width:45px; height:45px; font-size:19px; }
+    .contact-detail strong { display:block; color:var(--navy); font-size:14px; }
+    .contact-detail a,.contact-detail span { color:var(--muted); font-size:14px; }
+    .contact-form { padding:30px; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+    label { display:block; color:#354b60; font-size:13px; font-weight:700; margin-bottom:6px; }
+    input,textarea,select { width:100%; padding:13px 14px; border:1px solid #dce5ee; border-radius:8px; font:inherit; font-size:14px; margin-bottom:16px; outline:none; }
+    input:focus,textarea:focus,select:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,119,210,.1); }
+    textarea { min-height:115px; resize:vertical; }
+    .contact-form button { border:0; cursor:pointer; }
+    footer { background:#041421; color:#9eb0c0; padding:28px 0; font-size:13px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+    .footer-inner strong { color:white; }
+    @media(max-width:850px) {
+      .navlinks { display:none; position:absolute; top:76px; left:0; right:0; padding:20px 4%; background:white; flex-direction:column; align-items:flex-start; gap:18px; box-shadow:0 12px 18px rgba(7,26,43,.1); }
+      .navlinks.open { display:flex; } .menu-toggle { display:block; }
+      .nav-cta { display:none; }
+      .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; }
+      .hero-grid { padding-top:65px; } .hero-visual { min-height:350px; }
+      .about-grid { gap:35px; } .about-art { min-height:300px; }
+      .service-grid { grid-template-columns:repeat(2,1fr); }
+      .trust-grid { grid-template-columns:repeat(2,1fr); }
+      .client-grid { grid-template-columns:repeat(2,1fr); }
+      .cta-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media(max-width:540px) {
+      section { padding:65px 0; }
+      .hero-grid { min-height:auto; } h1 { letter-spacing:-1px; }
+      .service-grid { grid-template-columns:1fr; }
+      .trust-grid { grid-template-columns:1fr 1fr; gap:18px 8px; }
+      .trust-item { justify-content:flex-start; font-size:11px; }
+      .trust-item strong { font-size:14px; }
+      .form-row { grid-template-columns:1fr; gap:0; }
+      .contact-form { padding:22px; }
+      .tag-one { left:-5px; } .tag-two { right:-5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Telecom Infrastructure & Field Services</span>
+      <span>For business enquiries: <a href="mailto:misupwest@gmail.com">misupwest@gmail.com</a></span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home" aria-label="Gaurav Enterprises home">
+        <span class="brand-mark">GE</span>
+        <span>GAURAV ENTERPRISES<small>CONNECTING NETWORKS</small></span>
+      </a>
+      <div class="navlinks" id="navlinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#clients">Clients & Partners</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Get in Touch</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Reliable telecom field solutions</div>
+          <h1>Building stronger <span>telecom networks.</span></h1>
+          <p>Gaurav Enterprises delivers dependable telecom infrastructure services — from BTS and microwave installation to site infrastructure deployment and dismantling.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Explore Our Services</a>
+            <a class="btn btn-outline" href="#contact">Discuss a Project&nbsp; →</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Telecommunication tower illustration">
+          <div class="signal-card">
+            <h3>Network Infrastructure</h3>
+            <p>Installation • Integration • Maintenance Support</p>
+            <div class="tower">
+              <div class="wave w3"></div><div class="wave w2"></div><div class="wave"></div>
+              <div class="tower-line"></div><div class="tower-base"></div>
+            </div>
+          </div>
+          <div class="float-tag tag-one">✓ Field execution support</div>
+          <div class="float-tag tag-two">24/7 Network mindset</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">⌁</span><div><strong>BTS</strong>Installation & Dismantling</div></div>
+        <div class="trust-item"><span class="trust-icon">◉</span><div><strong>MW</strong>Microwave Solutions</div></div>
+        <div class="trust-item"><span class="trust-icon">⌂</span><div><strong>Infra</strong>Site Infrastructure</div></div>
+        <div class="trust-item"><span class="trust-icon">✓</span><div><strong>Field Support</strong>Execution & Coordination</div></div>
+      </div>
+    </div>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">What we do</div>
+          <h2>Telecom services built around your network</h2>
+          <p>Practical field execution and infrastructure support for telecom projects, delivered with a focus on quality, safety and coordination.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">📡</div>
+            <h3>BTS Installation & Dismantling</h3>
+            <p>Deployment, installation, shifting and dismantling support for telecom base transceiver station equipment.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">📶</div>
+            <h3>Microwave (MW) Work</h3>
+            <p>Microwave equipment installation and dismantling support for telecom backhaul connectivity projects.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🏗️</div>
+            <h3>Telecom Infrastructure</h3>
+            <p>Site infrastructure-related execution support to help prepare and maintain telecom network locations.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>Equipment Deployment</h3>
+            <p>On-site equipment handling, installation coordination and project activity support for telecom networks.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🧰</div>
+            <h3>Field Operations Support</h3>
+            <p>Field team coordination and execution assistance to help keep planned site activities on track.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🔄</div>
+            <h3>Upgrade & Site Activities</h3>
+            <p>Support for network upgrade, equipment replacement and other planned telecom site activities.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-art">
+          <div class="about-symbol">⌁</div>
+          <div class="about-stamp"><strong>Gaurav Enterprises</strong><span>Telecom Infrastructure Services</span></div>
+        </div>
+        <div class="about-copy">
+          <div class="section-kicker">About our company</div>
+          <h2>Committed to dependable project execution</h2>
+          <p>Gaurav Enterprises is a telecom services company focused on BTS, microwave and infrastructure installation and dismantling work. We aim to support telecom operators, technology partners and project teams with responsive field execution.</p>
+          <ul class="check-list">
+            <li>Telecom installation and dismantling service capabilities</li>
+            <li>Experience-oriented approach to multi-vendor environments</li>
+            <li>Focus on safe working practices and site coordination</li>
+            <li>Commitment to timely communication and project support</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Work With Us&nbsp; →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients" id="clients">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Technology ecosystem</div>
+          <h2>Multi-vendor and multi-operator environment</h2>
+          <p>Our service focus aligns with the equipment and operator ecosystems commonly used across telecom infrastructure projects.</p>
+        </div>
+        <h3 style="text-align:center;color:#52677b;font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;">Technology & Equipment Vendors</h3>
+        <div class="client-grid" style="margin-bottom:38px;">
+          <div class="client-box">ZTE</div><div class="client-box">Nokia</div><div class="client-box">Ericsson</div><div class="client-box">Tejas Networks</div><div class="client-box">NEC</div><div class="client-box">Ceragon</div>
+        </div>
+        <h3 style="text-align:center;color:#52677b;font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;">Telecom Operators & Projects</h3>
+        <div class="client-grid">
+          <div class="client-box"><span>JIO</span></div><div class="client-box">Airtel</div><div class="client-box">BSNL</div><div class="client-box">VI</div>
+        </div>
+        <p style="text-align:center;color:#7b8b9a;font-size:12px;margin-top:18px;">Logos and names are shown for ecosystem reference only; no partnership or endorsement is implied.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <div><h2>Have a telecom project in mind?</h2><p>Let’s discuss your site installation, MW or infrastructure requirements.</p></div>
+        <a class="btn" style="background:white;color:#0b4c78;" href="mailto:misupwest@gmail.com">Email Our Team&nbsp; →</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Contact us</div>
+          <h2>Let’s connect</h2>
+          <p>Share your requirement and our team can follow up with you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 style="color:var(--navy);font-size:21px;">Gaurav Enterprises</h3>
+            <p>For enquiries related to BTS, MW and telecom infrastructure installation or dismantling services, contact us by email.</p>
+            <div class="contact-detail"><div class="service-icon">✉</div><div><strong>Email</strong><a href="mailto:misupwest@gmail.com">misupwest@gmail.com</a></div></div>
+            <div class="contact-detail"><div class="service-icon">⌂</div><div><strong>Services</strong><span>BTS • MW • Telecom Infrastructure</span></div></div>
+            <p style="font-size:12px;">Please email us with your project location, scope of work and expected timeline.</p>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div><label for="name">Your Name</label><input id="name" name="name" type="text" placeholder="Enter your name" required></div>
+              <div><label for="company">Company</label><input id="company" name="company" type="text" placeholder="Company name"></div>
+            </div>
+            <div class="form-row">
+              <div><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+              <div><label for="service">Service Required</label><select id="service" name="service"><option>BTS Installation / Dismantling</option><option>Microwave (MW) Work</option><option>Telecom Infrastructure</option><option>Other Project Enquiry</option></select></div>
+            </div>
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" placeholder="Tell us briefly about your requirement..." required></textarea>
+            <button class="btn btn-primary" type="submit">Send Enquiry&nbsp; →</button>
+            <p style="font-size:11px;color:#7b8b9a;margin:12px 0 0;">This form opens your email application with the enquiry details. It does not store information on this website.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> <strong>Gaurav Enterprises</strong>. All rights reserved.</div>
+      <div>Telecom Infrastructure • Installation • Dismantling</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navlinks = document.getElementById('navlinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navlinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent('Website Enquiry - ' + (data.get('service') || 'Telecom Services'));
+      const body = encodeURIComponent(
+        'Name: ' + data.get('name') + '\n' +
+        'Company: ' + (data.get('company') || 'Not provided') + '\n' +
+        'Email: ' + data.get('email') + '\n' +
+        'Service: ' + data.get('service') + '\n\n' +
+        'Project Details:\n' + data.get('message')
+      );
+      window.location.href = 'mailto:misupwest@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
